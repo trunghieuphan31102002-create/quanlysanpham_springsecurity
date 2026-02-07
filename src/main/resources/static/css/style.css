@@ -1,0 +1,89 @@
+body {
+    font-family: Arial;
+    margin: 0;
+    padding: 0;
+    background: #f8f8f8;
+}
+
+.navbar {
+    background: #222;
+    padding: 12px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: bold;
+}
+
+.container {
+    width: 90%;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+table th {
+    background: #f0f0f0;
+}
+
+.error {
+    background: #ffe4e4;
+    border: 1px solid red;
+    padding: 8px;
+    color: red;
+    margin-top: 5px;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+.btn-green {
+    background: #28a745;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-blue {
+    background: #007bff;
+    color: white;
+    padding: 8px 12px;
+    text-decoration: none;
+    border-radius: 3px;
+}
+
+.btn-gray {
+    background: gray;
+    color: white;
+    padding: 6px 10px;
+    text-decoration: none;
+    border-radius: 3px;
+}
+
+.btn-red {
+    background: red;
+    color: white;
+    padding: 6px 10px;
+    text-decoration: none;
+    border-radius: 3px;
+}

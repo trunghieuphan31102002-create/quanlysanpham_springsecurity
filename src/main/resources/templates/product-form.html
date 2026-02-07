@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Product</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<h2>Thêm sản phẩm</h2>
+
+<form th:action="@{/products/save}" th:object="${product}" method="post">
+
+    <label>Tên sản phẩm:</label>
+    <input type="text" th:field="*{name}">
+    <p style="color:red" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+    <br><br>
+
+    <label>Giá:</label>
+    <input type="number" th:field="*{price}">
+    <p style="color:red" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></p>
+    <br><br>
+
+    <label>Hình ảnh:</label>
+    <input type="text" th:field="*{image}">
+    <p style="color:red" th:if="${#fields.hasErrors('image')}" th:errors="*{image}"></p>
+    <br><br>
+
+    <label>Danh mục:</label>
+    <select th:field="*{category}">
+        <option value="">-- Chọn danh mục --</option>
+        <option value="Laptop">Laptop</option>
+        <option value="Điện thoại">Điện thoại</option>
+    </select>
+    <p style="color:red" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></p>
+    <br><br>
+
+    <button type="submit">Add Product</button>
+
+</form>
+
+</body>
+</html>

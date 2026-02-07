@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Product</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/">Home</a>
+    <a th:href="@{/products}">Products</a>
+</div>
+
+<div class="container">
+    <h2>Edit Product</h2>
+
+    <form th:action="@{/products/update}" th:object="${product}" method="post" enctype="multipart/form-data">
+
+        <input type="hidden" th:field="*{id}">
+        <input type="hidden" th:field="*{image}">
+
+        <label>Name</label>
+        <input type="text" th:field="*{name}">
+        <div class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+
+        <label>Price</label>
+        <input type="number" th:field="*{price}">
+        <div class="error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+
+        <label>Image (choose new if want change)</label>
+        <input type="file" name="file">
+        <br><br>
+
+        <label>Category</label>
+        <select th:field="*{category}">
+            <option value="Điện thoại">Điện thoại</option>
+            <option value="Laptop">Laptop</option>
+        </select>
+
+        <button type="submit" class="btn-green">Update</button>
+
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Products</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/">Home</a>
+    <a th:href="@{/products}">Products</a>
+</div>
+
+<div class="container">
+    <a class="btn-blue" th:href="@{/products/create}">Create New Product</a>
+
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Image</th>
+            <th>Category Name</th>
+            <th>Action</th>
+        </tr>
+
+        <tr th:each="p : ${products}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.name}"></td>
+            <td th:text="${p.price}"></td>
+
+            <td>
+                <img th:src="@{/images/{img}(img=${p.image})}" width="80" />
+            </td>
+
+            <td th:text="${p.category}"></td>
+
+            <td>
+                <a class="btn-gray" th:href="@{/products/edit/{id}(id=${p.id})}">Edit</a>
+                <a class="btn-red" th:href="@{/products/delete/{id}(id=${p.id})}">Delete</a>
+            </td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>
