@@ -34,7 +34,7 @@
                 <img th:src="@{/images/{img}(img=${p.image})}" width="80" />
             </td>
 
-            <td th:text="${p.category}"></td>
+            <td th:text="${p.category.name}"></td>
 
             <td>
                 <a class="btn-gray" th:href="@{/products/edit/{id}(id=${p.id})}">Edit</a>

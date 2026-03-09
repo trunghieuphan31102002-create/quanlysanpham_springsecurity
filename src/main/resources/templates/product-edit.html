@@ -34,8 +34,7 @@
 
         <label>Category</label>
         <select th:field="*{category}">
-            <option value="Điện thoại">Điện thoại</option>
-            <option value="Laptop">Laptop</option>
+            <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
         </select>
 
         <button type="submit" class="btn-green">Update</button>

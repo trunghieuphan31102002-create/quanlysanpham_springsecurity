@@ -31,8 +31,8 @@
 
         <label>Category</label>
         <select th:field="*{category}">
-            <option value="Điện thoại">Điện thoại</option>
-            <option value="Laptop">Laptop</option>
+            <option value="">-- Chọn danh mục --</option>
+            <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
         </select>
         <div class="error" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></div>
 
