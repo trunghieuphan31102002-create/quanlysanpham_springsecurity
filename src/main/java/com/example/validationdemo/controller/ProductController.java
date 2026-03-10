@@ -30,8 +30,9 @@ public class ProductController {
     private String uploadDir;
 
     @GetMapping("")
-    public String listProducts(Model model) {
-        model.addAttribute("products", productService.getAllProducts());
+    public String listProducts(@RequestParam(required = false) String keyword, Model model) {
+        model.addAttribute("products", productService.searchProducts(keyword));
+        model.addAttribute("keyword", keyword);
         return "product/list";
     }
 

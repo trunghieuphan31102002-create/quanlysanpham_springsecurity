@@ -18,7 +18,7 @@ public class Product {
 
     @NotNull(message = "Giá sản phẩm không được để trống")
     @Min(value = 1, message = "Giá sản phẩm không được nhỏ hơn 1")
-    @Max(value = 9999999, message = "Giá sản phẩm không được lớn hơn 9999999")
+    @Max(value = 999999999999L, message = "Giá sản phẩm không được lớn hơn 999999999999")
     @Column(nullable = false)
     private Long price;
 

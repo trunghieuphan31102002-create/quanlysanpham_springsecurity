@@ -1,19 +1,31 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       layout:decorate="~{_layout}">
 <head><meta charset="UTF-8"></head>
 <body>
 <div layout:fragment="content" class="container body-content">
-    <a th:href="@{/products/add}" class="btn btn-primary">Create New Product</a>
-    <table class="table table-striped">
+    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+    <div class="d-flex justify-content-between align-items-center my-2">
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/products/add}" class="btn btn-primary">Thêm sản phẩm mới</a>
+        <span th:if="${keyword != null and !#strings.isEmpty(keyword)}" class="text-muted">
+            Kết quả tìm kiếm cho: <strong th:text="${keyword}"></strong>
+            (<span th:text="${#lists.size(products)}"></span> sản phẩm)
+            &nbsp;<a th:href="@{/products}">Xóa bộ lọc</a>
+        </span>
+    </div>
+    <div th:if="${#lists.isEmpty(products)}" class="alert alert-warning">
+        Không tìm thấy sản phẩm nào<span th:if="${keyword != null and !#strings.isEmpty(keyword)}"> với từ khóa "<strong th:text="${keyword}"></strong>"</span>.
+    </div>
+    <table th:if="${!#lists.isEmpty(products)}" class="table table-striped">
         <thead>
             <tr>
                 <th scope="col">#</th>
-                <th scope="col">Name</th>
-                <th scope="col">Image</th>
-                <th scope="col">Price</th>
-                <th scope="col">Category Name</th>
+                <th scope="col">Tên sản phẩm</th>
+                <th scope="col">Hình ảnh</th>
+                <th scope="col">Giá</th>
+                <th scope="col">Danh mục</th>
                 <th scope="col"></th>
             </tr>
         </thead>
@@ -27,11 +39,14 @@
                 <td th:text="${product.price}"></td>
                 <td th:text="${product.category != null} ? ${product.category.name} : ''"></td>
                 <td>
-                    <form th:action="@{/products/edit/{id}(id=${product.id})}" method="post" style="display:inline;">
-                        <button type="submit" class="btn btn-secondary">Edit</button>
+                    <form sec:authorize="hasRole('USER')" th:action="@{/cart/add/{id}(id=${product.id})}" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-success">Thêm vào giỏ</button>
                     </form>
-                    <form th:action="@{/products/delete/{id}(id=${product.id})}" method="post" style="display:inline;">
-                        <button type="submit" class="btn btn-danger">Delete</button>
+                    <form sec:authorize="hasRole('ADMIN')" th:action="@{/products/edit/{id}(id=${product.id})}" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-secondary">Sửa</button>
+                    </form>
+                    <form sec:authorize="hasRole('ADMIN')" th:action="@{/products/delete/{id}(id=${product.id})}" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-danger">Xóa</button>
                     </form>
                 </td>
             </tr>

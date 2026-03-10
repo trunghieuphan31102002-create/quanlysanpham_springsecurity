@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{_layout}">
+<head><meta charset="UTF-8"><title>Chi tiết đơn hàng</title></head>
+<body>
+<div layout:fragment="content" class="container body-content">
+    <div class="d-flex justify-content-between align-items-center my-3">
+        <h3>Đơn hàng #<span th:text="${order.id}"></span></h3>
+        <a th:href="@{/orders}" class="btn btn-secondary">Quay lại</a>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <p><strong>Khách hàng:</strong> <span th:text="${order.username}"></span></p>
+            <p><strong>Ngày đặt:</strong> <span th:text="${#temporals.format(order.orderDate, 'dd/MM/yyyy HH:mm')}"></span></p>
+            <p><strong>Trạng thái:</strong>
+                <span th:text="${order.status}"
+                      th:classappend="${order.status == 'Chờ xác nhận'} ? 'badge bg-warning text-dark' :
+                                     (${order.status == 'Đã xác nhận'} ? 'badge bg-success' : 'badge bg-danger')">
+                </span>
+            </p>
+
+            <div th:if="${isAdmin}" class="mt-2">
+                <form th:action="@{/orders/{id}/status(id=${order.id})}" method="post" class="d-flex gap-2 align-items-center">
+                    <select name="status" class="form-select" style="width:200px">
+                        <option value="Chờ xác nhận" th:selected="${order.status == 'Chờ xác nhận'}">Chờ xác nhận</option>
+                        <option value="Đã xác nhận" th:selected="${order.status == 'Đã xác nhận'}">Đã xác nhận</option>
+                        <option value="Đã hủy" th:selected="${order.status == 'Đã hủy'}">Đã hủy</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">Cập nhật</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Sản phẩm</th>
+                <th>Đơn giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${order.items}">
+                <td th:text="${item.product.name}"></td>
+                <td th:text="${#numbers.formatInteger(item.price, 0, 'COMMA')} + ' VNĐ'"></td>
+                <td th:text="${item.quantity}"></td>
+                <td th:text="${#numbers.formatInteger(item.subtotal, 0, 'COMMA')} + ' VNĐ'"></td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr class="fw-bold">
+                <td colspan="3" class="text-end">Tổng cộng:</td>
+                <td th:text="${#numbers.formatInteger(order.totalAmount, 0, 'COMMA')} + ' VNĐ'" class="text-danger fs-5"></td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+</body>
+</html>

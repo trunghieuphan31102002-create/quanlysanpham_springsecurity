@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{_layout}">
+<head><meta charset="UTF-8"><title>Giỏ hàng</title></head>
+<body>
+<div layout:fragment="content" class="container body-content">
+    <h3 class="my-3">Giỏ hàng</h3>
+
+    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+
+    <div th:if="${isAdmin}" class="alert alert-warning d-flex align-items-center gap-2">
+        <strong>⚠ Bạn đang đăng nhập với vai trò Admin.</strong>
+        Chức năng giỏ hàng chỉ dành cho khách hàng (USER).
+        <a th:href="@{/products}" class="btn btn-sm btn-dark ms-auto">Quay lại sản phẩm</a>
+    </div>
+
+    <div th:if="${!isAdmin and cart.empty}" class="alert alert-info">
+        Giỏ hàng trống. <a th:href="@{/products}">Tiếp tục mua sắm</a>
+    </div>
+
+    <div th:if="${!isAdmin and !cart.empty}">
+        <table class="table table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Hình ảnh</th>
+                    <th>Đơn giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${cart.items}">
+                    <td th:text="${item.product.name}"></td>
+                    <td>
+                        <img th:src="${item.product.image}" height="60" width="80" alt="img">
+                    </td>
+                    <td th:text="${#numbers.formatInteger(item.product.price, 0, 'COMMA')} + ' VNĐ'"></td>
+                    <td>
+                        <form th:action="@{/cart/update/{id}(id=${item.product.id})}" method="post" class="d-flex gap-1">
+                            <input type="number" name="quantity" th:value="${item.quantity}" min="1" class="form-control" style="width:70px">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Cập nhật</button>
+                        </form>
+                    </td>
+                    <td th:text="${#numbers.formatInteger(item.subtotal, 0, 'COMMA')} + ' VNĐ'"></td>
+                    <td>
+                        <form th:action="@{/cart/remove/{id}(id=${item.product.id})}" method="post">
+                            <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr class="fw-bold">
+                    <td colspan="4" class="text-end">Tổng cộng:</td>
+                    <td th:text="${#numbers.formatInteger(cart.total, 0, 'COMMA')} + ' VNĐ'" class="text-danger fs-5"></td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="d-flex justify-content-between mt-3">
+            <div class="d-flex gap-2">
+                <a th:href="@{/products}" class="btn btn-secondary">Tiếp tục mua sắm</a>
+                <form th:action="@{/cart/clear}" method="post">
+                    <button type="submit" class="btn btn-outline-danger">Xóa giỏ hàng</button>
+                </form>
+            </div>
+            <form th:action="@{/orders/place}" method="post">
+                <button type="submit" class="btn btn-success btn-lg">Đặt hàng</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{_layout}">
+<head><meta charset="UTF-8"><title>Đơn hàng</title></head>
+<body>
+<div layout:fragment="content" class="container body-content">
+    <h3 class="my-3" th:text="${isAdmin} ? 'Tất cả đơn hàng' : 'Đơn hàng của tôi'"></h3>
+
+    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+
+    <div th:if="${orders.empty}" class="alert alert-info">Chưa có đơn hàng nào.</div>
+
+    <table th:if="${!orders.empty}" class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th th:if="${isAdmin}">Khách hàng</th>
+                <th>Ngày đặt</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="order : ${orders}">
+                <td th:text="${order.id}"></td>
+                <td th:if="${isAdmin}" th:text="${order.username}"></td>
+                <td th:text="${#temporals.format(order.orderDate, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${#numbers.formatInteger(order.totalAmount, 0, 'COMMA')} + ' VNĐ'"></td>
+                <td>
+                    <span th:text="${order.status}"
+                          th:classappend="${order.status == 'Chờ xác nhận'} ? 'badge bg-warning text-dark' :
+                                         (${order.status == 'Đã xác nhận'} ? 'badge bg-success' : 'badge bg-danger')">
+                    </span>
+                </td>
+                <td>
+                    <a th:href="@{/orders/{id}(id=${order.id})}" class="btn btn-sm btn-primary">Chi tiết</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
